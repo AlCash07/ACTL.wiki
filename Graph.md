@@ -1,0 +1,5 @@
+Graph library is heavily influenced by [Boost Graph Library](https://www.boost.org/doc/libs/1_68_0/libs/graph/doc/index.html), but has improved interface and performance.
+
+Algorithms are implemented not as functions taking visitor arguments, but as functor objects with constructors that accept algorithm components. Component looks like a more reasonable name than visitor, because it may influence the core algorithm logic, for example, a check if a vertex was discovered. In Boost, `breadth_first_search` always maintains vertex colors. However, if we call bfs to compute distances, we can just initialize distances to -1 and use them to check if a vertex was discovered. Color then becomes a useless overhead. 
+
+If we need to pass a custom visitor into Boost bfs, the call looks like `breadth_first_search(graph, s, ..., bfs_visitor(custom_visitor))`. Basically, we write bfs two times in one expression, while with object approach it becomes `breadth_first_search(custom_visitor)(graph, s, ..., )`. Also, an object with fixed components can be reused for multiple algorithm executions.
